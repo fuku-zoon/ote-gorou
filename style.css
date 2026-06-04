@@ -1,0 +1,317 @@
+:root {
+    --background: #fff;
+    --grad-shadow: #5d4b2a80;
+    --ruby: #ff6f1b;
+    --notes: #271403;
+    --exp-gradient: linear-gradient(to bottom, #ff6f1b, #ffa41b);
+    --itemresult: #f5ffff;
+    --element-shadow: #d6d6d6;
+    --h3: #ec8e00;
+    --text: #232323;
+    --nagging: #c7c7c7;
+    --border: #ffa41b;
+    --memo-border: #565656;
+    --focus-shadow: #ff990080;
+    --btn: #ff6f1b;
+    --btn-border: #ffb74a;
+    --goro: linear-gradient(to bottom, #ffa41b, #ff6f1b);
+    --goro-name-b: #b4350a;
+}
+
+[data-theme="dark"] {
+    --background: #2f2f2f;
+    --grad-shadow: #2a585d80;
+    --ruby: #006f64;
+    --notes: #022425;
+    --exp-gradient: linear-gradient(to bottom, #006f64, #00c7b3);
+    --itemresult: #474747;
+    --element-shadow: #212121;
+    --h3: #00b19f;
+    --text: #dcdcdc;
+    --nagging: #2f2f2f;
+    --border: #00c7b3;
+    --memo-border: #8a7a68;
+    --focus-shadow: #1bffecd5;
+    --btn: #00786c;
+    --btn-border: #00c7b3;
+    --goro: linear-gradient(to bottom, #00c7b3, #006f64);
+    --goro-name-b: #045c53;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: "Kiwi Maru", serif;
+    margin: 0;
+    background: var(--background);
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image:
+        url("img/otegorou.svg"),
+        url("img/otegorou.svg");
+    background-size: 100px 300px;
+    background-position: 0 0, 50px 45px;
+    background-repeat: repeat;
+    filter: opacity(0.5);
+}
+
+[data-theme="dark"] body::before {
+    filter: grayscale(100%) opacity(0.09);
+}
+
+#theme-switch {
+    position: absolute;
+    top: 10px;
+    right: 2.5%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+#theme-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.above-h1 {
+    padding: 0px 0 7px;
+    margin: 0;
+    color: #fff;
+    font-size: 12px;
+}
+
+h1 {
+    background: #ffffff;
+    box-shadow:
+        inset 3px 3px 0px #cccccc,
+        4px 4px 0px var(--grad-shadow);
+    border-radius: 50px;
+    display: inline-block;
+    padding: 15px 20px 8px;
+    margin: 0;
+}
+
+ruby {
+    color: var(--ruby);
+    ruby-position: over;
+}
+
+rt {
+    font-size: 0.1em;
+}
+
+.ln {
+    margin-right: 10px;
+}
+
+.fn {
+    margin-left: 6px;
+}
+
+.goro-exp {
+    color: #ffffff;
+    margin: 20px 0 0;
+}
+
+.notes {
+    color: var(--notes);
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.08rem;
+    list-style: none;
+    background-color: #ffffff59;
+    display: inline-block;
+    padding: 12px 20px;
+    margin: 20px auto 0 auto;
+    border-radius: 12px;
+}
+
+.notes li {
+    margin-bottom: 5px;
+}
+
+.exp,
+.btn,
+#result,
+.goro {
+    text-align: center;
+}
+
+.exp {
+    background-image: var(--exp-gradient);
+    padding: 50px 20px 20px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.goods-item,
+#result {
+    background: var(--itemresult);
+    box-shadow: 5px 10px 0 0 var(--element-shadow);
+    max-width: 500px;
+    width: 90%;
+    margin: 50px auto;
+    box-sizing: border-box;
+}
+
+.goods-item {
+    border-radius: 20px;
+    border: solid 2px var(--border);
+    padding: 20px;
+}
+
+h3 {
+    color: var(--h3);
+    margin-top: 0;
+}
+
+.content {
+    margin-bottom: 50px;
+}
+
+label {
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    margin: 10px;
+}
+
+.memo,
+.price,
+.capacity,
+.quantity {
+    border-radius: 15px;
+    padding: 10px;
+    margin: 5px;
+    border: 2px solid
+}
+
+.memo {
+    border-color: var(--memo-border);
+}
+
+.price,
+.capacity,
+.quantity {
+    border-color: var(--border);
+}
+
+.memo:focus,
+.price:focus,
+.capacity:focus {
+    outline: none;
+    border: 2px solid var(--border);
+    box-shadow: 0 0 10px var(--focus-shadow);
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.reset {
+    color: #fff;
+    font-size: 14px;
+    background: var(--btn);
+    border: 3px solid var(--btn-border);
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 15px;
+}
+
+#result {
+    border: solid 4px var(--border);
+    border-radius: 20px;
+    display: table;
+    padding: 15px 10px;
+    margin: 0 auto 150px;
+
+}
+
+#result-text {
+    color: var(--text);
+}
+
+.all-reset {
+    color: #fff;
+    font-size: 16px;
+    background: var(--btn);
+    border: solid 3px var(--btn-border);
+    box-shadow: 3px 5px 0 0 var(--element-shadow);
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 20px;
+    display: flex;
+    margin: 0 auto 50px;
+}
+
+.goro {
+    padding: 50px 20px 20px;
+    margin: 0px;
+    background-image: var(--goro);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+
+.goro-tolk-title {
+    color: #fff;
+    font-size: 20px;
+    margin: 0;
+}
+
+.goro-name {
+    position: absolute;
+    display: inline-block;
+    text-align: left;
+    color: #fff;
+    background: var(--goro-name-b);
+    border-radius: 25px;
+    padding: 10px 20px;
+    z-index: 1;
+    top: 80px;
+}
+
+.goro-talk {
+    position: relative;
+    /* color: var(--text); */
+    background: #fff;
+    box-shadow: 5px 10px 0 var(--grad-shadow);
+    display: inline-block;
+    text-align: left;
+    border-radius: 75px;
+    padding: 40px;
+    margin: 30px auto 56px;
+}
+
+.credit {
+    text-align: center;
+    font-family: sans-serif;
+    font-weight: lighter;
+    font-size: 14px;
+    color: #fff;
+}
+
+/* 計算結果の詳細、単位の変更、*/
+/* 
+・餃子-B
+・餃子-戯画
+・予約システム
+・ワープレ
+・小手 吾郎
+・ペルソナ３
+ */
